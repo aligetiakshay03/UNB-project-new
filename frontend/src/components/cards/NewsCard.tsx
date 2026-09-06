@@ -42,11 +42,11 @@ export const NewsCard: React.FC<NewsCardProps> = ({
           <span>{publishedAt}</span>
         </div>
 
-        <h3 className="text-base font-extrabold text-[#132B5B] leading-snug group-hover:text-[#D99B26] transition-colors line-clamp-2">
+        <h3 className="text-base font-extrabold text-[#132B5B] leading-snug group-hover:text-[#D99B26] transition-colors">
           {title}
         </h3>
 
-        <p className="text-xs text-gray-600 mt-2 leading-relaxed line-clamp-3 flex-grow">
+        <p className="text-xs text-gray-600 mt-2 leading-relaxed flex-grow">
           {summary}
         </p>
 

@@ -1,38 +1,35 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail } from 'lucide-react';
 
-interface CTABannerProps {
-  title?: string;
-  text?: string;
-  buttonText?: string;
-  buttonLink?: string;
-}
-
-export const CTABanner: React.FC<CTABannerProps> = ({
-  title = "Get In Touch",
-  text = "Questions, enquiries or trade opportunities? We'd love to hear from you.",
-  buttonText = "CONTACT US →",
-  buttonLink = "/contact"
-}) => {
+export const CTABanner: React.FC = () => {
   return (
-    <div className="bg-unb-amber text-unb-navy py-4 px-4 border-t border-b border-unb-amber/20">
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
-        <div className="flex items-center gap-3 text-center sm:text-left">
-          <div className="w-8 h-8 bg-unb-navy/10 flex items-center justify-center shrink-0 hidden sm:flex">
-            <Mail className="w-4 h-4 text-unb-navy" />
+    <div className="bg-unb-amber py-4 px-4">
+      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+
+        {/* Left: icon + text */}
+        <div className="flex items-center gap-3">
+          {/* Mail icon in small white-bordered square */}
+          <div className="w-8 h-8 border border-white/60 flex items-center justify-center shrink-0">
+            <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+            </svg>
           </div>
-          <div>
-            <span className="font-bold text-sm tracking-wide mr-2 uppercase">{title} |</span>
-            <span className="text-xs font-semibold">{text}</span>
-          </div>
+          {/* Text */}
+          <p className="text-white text-sm">
+            <strong>Get In Touch</strong>
+            {' | '}
+            Questions, enquiries or trade opportunities? We&apos;d love to hear from you.
+          </p>
         </div>
+
+        {/* Right: Contact link */}
         <Link
-          to={buttonLink}
-          className="bg-unb-navy hover:bg-unb-navy-dark text-white px-6 py-3 text-xs font-bold tracking-wider transition-colors shrink-0"
+          to="/contact"
+          className="text-white font-bold text-sm tracking-wider uppercase hover:text-white/80 transition-colors whitespace-nowrap"
         >
-          {buttonText}
+          CONTACT US →
         </Link>
+
       </div>
     </div>
   );

@@ -34,7 +34,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <h3 className="text-xl font-black text-unb-navy tracking-tight group-hover:text-unb-amber transition-colors">
           {name}
         </h3>
-        <p className="text-sm text-gray-700 mt-3 line-clamp-3 leading-relaxed flex-grow">
+        <p className="text-sm text-gray-700 mt-3 leading-relaxed flex-grow">
           {description}
         </p>
 

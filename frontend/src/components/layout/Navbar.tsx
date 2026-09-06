@@ -22,51 +22,48 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-xs">
+    <header className="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          
-          {/* Logo Section - Redirects to Home Page */}
-          <Link to="/" className="flex items-center gap-3 group focus:outline-hidden" aria-label="UNB Home">
-            <img 
-              src="/images/unb-reference/unb-logo.png" 
-              alt="United National Breweries Logo" 
-              className="h-12 w-auto object-contain transition-transform group-hover:scale-105" 
+        <div className="flex justify-between items-center h-[72px]">
+
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-3 group focus:outline-none" aria-label="UNB Home">
+            <img
+              src="/images/unb-reference/unb-logo.png"
+              alt="United National Breweries Logo"
+              className="h-12 w-auto object-contain"
             />
-            <div className="flex flex-col">
+            <div className="flex flex-col leading-none">
               <span className="text-2xl font-black tracking-wider text-unb-navy leading-none">UNB</span>
               <span className="text-[10px] font-semibold tracking-wide text-unb-navy uppercase mt-0.5">United National Breweries</span>
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-4 lg:space-x-6">
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
             {navLinks.map((link) => {
               const active = isActive(link.path);
               return (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`py-2 text-xs font-bold tracking-wider transition-colors relative ${
-                    active 
-                      ? 'text-unb-navy' 
-                      : 'text-gray-600 hover:text-unb-navy'
+                  className={`text-[11px] lg:text-xs font-bold tracking-wider transition-colors whitespace-nowrap px-2 lg:px-3 py-1.5 ${
+                    active
+                      ? 'bg-unb-navy text-white'
+                      : 'text-unb-navy hover:text-unb-amber'
                   }`}
                 >
                   {link.name}
-                  {active && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-unb-navy" />
-                  )}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Mobile menu button */}
+          {/* Mobile hamburger */}
           <div className="md:hidden">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-md text-gray-700 hover:text-[#132B5B] hover:bg-gray-100 focus:outline-hidden"
+              className="p-2 rounded text-gray-700 hover:text-unb-navy hover:bg-gray-100 focus:outline-none"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -75,7 +72,7 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Dropdown Menu */}
+      {/* Mobile dropdown */}
       {mobileMenuOpen && (
         <div className="md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-4 space-y-1">
           {navLinks.map((link) => (
@@ -83,9 +80,9 @@ export const Navbar: React.FC = () => {
               key={link.path}
               to={link.path}
               onClick={() => setMobileMenuOpen(false)}
-              className={`block px-3 py-2 rounded-md text-sm font-bold tracking-wider ${
+              className={`block px-3 py-2 text-sm font-bold tracking-wider ${
                 isActive(link.path)
-                  ? 'bg-[#132B5B] text-white'
+                  ? 'bg-unb-navy text-white'
                   : 'text-gray-700 hover:bg-gray-100'
               }`}
             >

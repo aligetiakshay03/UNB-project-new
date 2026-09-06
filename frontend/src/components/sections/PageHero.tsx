@@ -15,6 +15,7 @@ interface PageHeroProps {
   backgroundImageUrl: string;
   actions?: HeroAction[];
   height?: 'compact' | 'full';
+  showAccentLine?: boolean;
 }
 
 export const PageHero: React.FC<PageHeroProps> = ({
@@ -24,6 +25,7 @@ export const PageHero: React.FC<PageHeroProps> = ({
   backgroundImageUrl,
   actions = [],
   height = 'compact',
+  showAccentLine = false,
 }) => {
   const minHeightClass = height === 'full' ? 'min-h-[500px] lg:min-h-[560px]' : 'min-h-[280px] sm:min-h-[340px]';
 
@@ -55,11 +57,11 @@ export const PageHero: React.FC<PageHeroProps> = ({
             </p>
           )}
 
-          {/* Signature amber accent line */}
-          <div className="h-0.5 w-14 bg-unb-amber my-4" />
+          {/* Signature amber accent line if requested */}
+          {showAccentLine && <div className="h-0.5 w-14 bg-unb-amber my-4" />}
 
           {description && (
-            <p className="text-xs sm:text-sm text-white/90 leading-relaxed max-w-xl">
+            <p className={`text-xs sm:text-sm text-white/90 leading-relaxed max-w-xl ${showAccentLine ? '' : 'mt-4'}`}>
               {description}
             </p>
           )}
@@ -72,7 +74,7 @@ export const PageHero: React.FC<PageHeroProps> = ({
                     <a
                       key={index}
                       href={action.href}
-                      className="inline-flex items-center justify-center font-bold tracking-wider text-xs px-5 py-2.5 border-2 border-unb-amber text-white hover:bg-unb-amber/20 transition-colors uppercase"
+                      className="inline-flex items-center justify-center font-bold tracking-wider text-xs px-5 py-2.5 border border-white text-white hover:bg-white/10 transition-colors uppercase"
                     >
                       {action.label}
                     </a>
